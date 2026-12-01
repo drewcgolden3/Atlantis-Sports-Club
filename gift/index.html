@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- /gift is the address printed on the certificate and encoded in its QR
+       code — short enough to read off paper and type. The page itself lives at
+       /gift.html with the rest of the site, because every other page assumes
+       root-relative assets and an injected nav built from root-relative hrefs;
+       a real page in this folder would break both. So this forwards, carrying
+       any ?src= or ?utm_ along so QR attribution survives the hop. -->
+  <title>Give the Gift of Atlantis — Atlantis Sports Club</title>
+  <link rel="canonical" href="https://atlantissportsclubhyannis.com/gift.html" />
+  <meta name="robots" content="noindex, follow" />
+  <script>
+    (function () {
+      var q = window.location.search || "";
+      window.location.replace("/gift.html" + q + (window.location.hash || ""));
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/gift.html" /></noscript>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; display: grid; place-items: center;
+           min-height: 100dvh; margin: 0; color: #0B2233; text-align: center; padding: 24px; }
+    a { color: #0369A1; }
+  </style>
+</head>
+<body>
+  <p>Taking you to the gift certificate… <a href="/gift.html">Continue</a></p>
+</body>
+</html>

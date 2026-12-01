@@ -141,6 +141,16 @@
     familySave:        money((pr.familyRegular || 0) - (pr.family || 0)),
     familySaveYear:    money(((pr.familyRegular || 0) - (pr.family || 0)) * (pr.paymentsPerYear || 26)),
 
+    // The gift certificate's face value: the payments it covers, at the
+    // Fitness + Pool rate. Derived so a rate change moves the certificate too
+    // — a printed value that no longer matches the price list is the one
+    // number here nobody can quietly correct later.
+    giftValue:    money((pr.fitnessPool || 0) * ((CFG.gift && CFG.gift.payments) || 2)),
+    giftPayments: String((CFG.gift && CFG.gift.payments) || 2),
+    giftLevel:    String((CFG.gift && CFG.gift.level) || "Fitness + Pool"),
+    giftCode:     String((CFG.gift && CFG.gift.code) || ""),
+    giftExpires:  String((CFG.gift && CFG.gift.expiresLabel) || ""),
+
     // Billing cadence
     paymentsPerYear: String(pr.paymentsPerYear || 26),
     spots: Number(pr.foundingSpots || 500).toLocaleString(),
@@ -887,6 +897,18 @@
       toastEl.style.opacity = "0"; toastEl.style.transform = "translateX(-50%) translateY(20px)";
     }, 3600);
   }
+
+  /* =============================================== GIFT CERTIFICATE */
+  // Typed names print with the certificate. They are deliberately never sent
+  // anywhere — this is a piece of paper being filled in, not a form.
+  $all("[data-cert-to], [data-cert-from]").forEach(function (input) {
+    input.addEventListener("input", function () {
+      input.setAttribute("value", input.value);
+    });
+  });
+  $all("[data-print-cert]").forEach(function (btn) {
+    btn.addEventListener("click", function () { window.print(); });
+  });
 
   /* ============================================================= NAV BEHAVIOR */
   var nav = $("#nav");

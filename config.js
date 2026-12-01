@@ -248,6 +248,29 @@ window.ATLANTIS_CONFIG = {
     subject:      "New community partnership enquiry — Atlantis Sports Club",
   },
 
+  /* -- 4b) HOLIDAY GIFT CERTIFICATE ----------------------------------------
+     A promotion current members can gift to someone who is NOT already a
+     member. It covers the new member's first two biweekly payments; the
+     enrollment fee is separate and they still pay it.
+
+     The value is not written here on purpose — it is two payments at the
+     Fitness + Pool rate, worked out from `pricing` above, so the certificate
+     can never quote a figure the rest of the site has moved away from.      */
+  gift: {
+    enabled:      true,
+    level:        "Fitness + Pool",
+    payments:     2,                    // biweekly payments covered
+    code:         "ATLANTISGIFT",       // quoted at sign-up so staff can match it
+    expiresLabel: "September 30, 2027", // TODO Paul: confirm before printing
+  },
+
+  /* Gift certificate registrations. */
+  giftForm: {
+    web3formsKey: "",
+    recipient:    "pkearney.atlantis@gmail.com",
+    subject:      "Gift certificate registered — Atlantis Sports Club",
+  },
+
   /* -- 5) OPENING DATE & DETAILS -------------------------------------------- */
   openingDate: "2027-07-07T09:00:00",   // the real contract date: it no longer
                                         // appears on the site, but it still sets

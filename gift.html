@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Give the Gift of Atlantis — Atlantis Sports Club</title>
+  <meta name="description" content="Atlantis members can give a friend their first two biweekly payments free — a $138 value. For new members only. Print the certificate or send it by email." />
+  <meta name="theme-color" content="#06203A" />
+  <meta property="og:title" content="Give the Gift of Atlantis" />
+  <meta property="og:description" content="Members: give a friend their first two biweekly payments at Atlantis Sports Club, Hyannis MA. For new members only." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://atlantissportsclubhyannis.com/assets/images/pool.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:url" content="https://atlantissportsclubhyannis.com/gift.html" />
+  <link rel="canonical" href="https://atlantissportsclubhyannis.com/gift.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=52" />
+</head>
+<body data-page="gift" data-nav-solid>
+
+  <div id="siteHeader"></div>
+
+  <!-- ============================ INTRO ============================ -->
+  <section class="cine cine--lead cine--light">
+    <div class="container">
+      <div class="gift-intro">
+        <p class="cine__eyebrow">Members Only &middot; Holiday Gift</p>
+        <h1 class="cine__title">Give a friend their first month at Atlantis</h1>
+        <p class="cine__sub">As an Atlantis member you can give someone their first <span data-price="giftPayments">2</span> biweekly payments — a <strong><span data-price="giftValue">$138</span> value</strong> on the <span data-price="giftLevel">Fitness + Pool</span> membership.</p>
+        <p class="cine__sub">Print the certificate below and slip it in a card, or send them the link. It&rsquo;s a gift for someone who isn&rsquo;t a member yet — it can&rsquo;t be used on your own membership.</p>
+
+        <div class="cine__cta">
+          <button type="button" class="btn btn--primary btn--lg" data-print-cert>Print the certificate</button>
+          <a href="#register" class="btn btn--ghost btn--lg">Register a certificate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW IT WORKS ============================ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <p class="section__eyebrow">How it works</p>
+        <h2 class="section__title">Three steps</h2>
+      </div>
+      <div class="giftsteps">
+        <div class="giftstep">
+          <span class="giftstep__n">1</span>
+          <h3>Print it or send it</h3>
+          <p>Print the certificate for a card or a stocking, or email your friend this page.</p>
+        </div>
+        <div class="giftstep">
+          <span class="giftstep__n">2</span>
+          <h3>They register it</h3>
+          <p>Your friend fills in the short form below so we know the certificate is theirs and who it came from.</p>
+        </div>
+        <div class="giftstep">
+          <span class="giftstep__n">3</span>
+          <h3>We apply it when they join</h3>
+          <p>Their first <span data-price="giftPayments">2</span> biweekly payments are covered. The one-time <span data-price="enrollment">$99</span> enrollment fee is separate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ THE CERTIFICATE ============================ -->
+  <!-- Screen and print are the same markup. A separate PDF would be a second
+       thing to keep in step with config.js, and the first price change would
+       leave the two disagreeing on a piece of paper somebody is holding. -->
+  <section class="section" id="certificate">
+    <div class="container">
+      <div class="section__head">
+        <p class="section__eyebrow">The Certificate</p>
+        <h2 class="section__title">Ready to print</h2>
+        <p class="section__sub">Fill in the names on paper, or type them in below and they&rsquo;ll print with it.</p>
+      </div>
+
+      <div class="cert" id="cert">
+        <div class="cert__inner">
+          <p class="cert__brand">Atlantis Sports Clubs &middot; Hyannis</p>
+          <p class="cert__eyebrow">Gift Certificate</p>
+          <h3 class="cert__headline">One month at Atlantis</h3>
+          <p class="cert__value">Your first <span data-price="giftPayments">2</span> biweekly payments — a <strong><span data-price="giftValue">$138</span> value</strong></p>
+
+          <div class="cert__names">
+            <label class="cert__name">
+              <span>To</span>
+              <input type="text" data-cert-to placeholder="Their name" aria-label="Recipient name" />
+            </label>
+            <label class="cert__name">
+              <span>From</span>
+              <input type="text" data-cert-from placeholder="Your name" aria-label="Member name" />
+            </label>
+          </div>
+
+          <div class="cert__foot">
+            <div class="cert__terms">
+              <p><strong>How to use it:</strong> register the certificate at the address below, then join when the club opens in <span data-opening-label>Summer 2027</span>. We&rsquo;ll apply the credit to your first payments.</p>
+              <p>For new members only — not valid on an existing Atlantis membership. The one-time <span data-price="enrollment">$99</span> enrollment fee is separate. Expires <span data-price="giftExpires">September 30, 2027</span>.</p>
+              <p class="cert__code">Code <strong><span data-price="giftCode">ATLANTISGIFT</span></strong></p>
+            </div>
+            <div class="cert__qr">
+              <img src="assets/qr/gift-certificate.png" alt="" width="300" height="300" />
+              <span>atlantissportsclubhyannis.com/gift</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center mt-cta">
+        <button type="button" class="btn btn--gold btn--lg" data-print-cert>Print the certificate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ REGISTER ============================ -->
+  <section class="cine cine--split" id="register">
+    <div class="container">
+      <div class="cine__split">
+        <div class="cine__body reveal">
+          <p class="cine__eyebrow">Got a certificate?</p>
+          <h2 class="cine__title">Register it here</h2>
+          <p class="cine__sub">Tell us who you are and who gave it to you. We&rsquo;ll hold the credit against your name and get in touch before the club opens so you can join with it.</p>
+          <p class="cine__sub">Nothing to pay today, and the certificate doesn&rsquo;t expire until <span data-price="giftExpires">September 30, 2027</span>.</p>
+        </div>
+
+        <div class="signup signup--panel reveal">
+          <div class="signup__copy">
+            <p class="signup__eyebrow">New members only</p>
+            <h3 class="signup__title">Register your certificate</h3>
+          </div>
+
+          <form class="leadform"
+                data-leadform
+                data-leadform-config="giftForm"
+                data-leadform-source="Website — Gift Certificate"
+                data-leadform-interest="Gift certificate — first 2 payments"
+                data-leadform-done="Registered — thanks. We'll be in touch before we open so you can join with it."
+                novalidate>
+
+            <div class="field">
+              <label for="g-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="g-name" name="Full name" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="g-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="g-email" name="Email address" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="g-phone">Phone number</label>
+              <input id="g-phone" name="Phone number" type="tel" autocomplete="tel" />
+            </div>
+
+            <!-- The gifting member's name is the only real check on this. A
+                 printed certificate works for whoever is holding it, so the
+                 club verifies both ends at sign-up rather than trusting a
+                 code a page cannot validate. -->
+            <div class="field field--wide">
+              <label for="g-from">Who gave it to you? <span aria-hidden="true">*</span></label>
+              <input id="g-from" name="Gift from" type="text" placeholder="The Atlantis member's name" required />
+            </div>
+
+            <!-- Bots fill every field they can see; people never see this one. -->
+            <input type="text" name="company" class="signup__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field field--wide">
+              <button type="submit" class="btn btn--gold btn--lg btn--block">Register My Certificate</button>
+            </div>
+            <p class="leadform__msg" role="status" data-leadform-msg></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="section center">
+    <div class="container">
+      <h2 class="section__title">Not a member yet?</h2>
+      <p class="section__sub" style="margin-left:auto;margin-right:auto">Founding memberships start at <strong><span data-price="fitness">$49</span> biweekly</strong>, plus a one-time <strong><span data-price="enrollment">$99</span></strong> enrollment (reg.&nbsp;<span data-price="regularEnrollment">$299</span>).</p>
+      <div class="mt-cta"><a href="memberships.html" class="btn btn--gold btn--lg">See All Memberships</a></div>
+      <p class="disclaimer" data-disclaimer></p>
+    </div>
+  </section>
+
+  <footer class="footer" id="siteFooter"></footer>
+
+  <script src="config.js?v=28"></script>
+  <script src="assets/pt.js?v=14"></script>
+  <script src="assets/i18n.js?v=1"></script>
+  <script src="script.js?v=40"></script>
+  <script src="assets/chat.js?v=8"></script>
+</body>
+</html>

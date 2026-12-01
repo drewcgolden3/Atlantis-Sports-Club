@@ -6,4 +6,7 @@ Allow: /
 # there is nothing here for a crawler to spend time on.
 Disallow: /presale.html
 
+# /gift/ only forwards to /gift.html, which is the indexed page.
+Disallow: /gift/
+
 Sitemap: https://atlantissportsclubhyannis.com/sitemap.xml
