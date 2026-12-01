@@ -1476,6 +1476,11 @@ body[data-page="location"] .page-hero::after { opacity: .22; }
 .leadform__req { color: var(--color-fg-soft); font-size: .85rem; grid-column: 1 / -1; }
 .leadform__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .leadform__msg { font-weight: 600; min-height: 1.2em; color: var(--color-primary-strong); }
+/* Centred variant. A column rather than a centred row, so the confirmation
+   message appearing underneath doesn't shove the button sideways. */
+.leadform__actions--center { flex-direction: column; align-items: center; gap: 10px; }
+.leadform__actions--center .leadform__msg { text-align: center; }
+
 .leadform__msg.is-error { color: #B42318; }
 /* Honeypot — off-screen for people, irresistible to bots. */
 .leadform__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
