@@ -11,6 +11,9 @@
    thing in English and another in Portuguese.
    ============================================================================ */
 window.ASC_PT = {
+  "Tell us who you are and who gave it to you. We’ll hold the credit against your name and get in touch before the club opens so you can join with it. Nothing to pay today.": "Diga quem você é e quem deu o certificado. Guardamos o crédito no seu nome e entramos em contato antes da inauguração para você se associar com ele. Nada a pagar hoje.",
+  "Required · new members only": "Obrigatório · somente novos sócios",
+
   "Give the Gift of Atlantis — Atlantis Sports Club": "Presenteie com o Atlantis — Atlantis Sports Club",
   "Members Only · Holiday Gift": "Exclusivo para Sócios · Presente de Fim de Ano",
   "Give a friend their first month at Atlantis": "Dê a um amigo o primeiro mês no Atlantis",

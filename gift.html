@@ -120,64 +120,61 @@
   </section>
 
   <!-- ============================ REGISTER ============================ -->
-  <section class="cine cine--split" id="register">
+  <!-- The careers/community pattern: heading above, .leadform is itself the
+       white card. The earlier version nested a .leadform inside a
+       .signup--panel, which is a card inside a card — and put the submit
+       button inside a .field, where `.field .btn` outranks .btn--gold and
+       repainted it navy. -->
+  <section class="section section--alt" id="register">
     <div class="container">
-      <div class="cine__split">
-        <div class="cine__body reveal">
-          <p class="cine__eyebrow">Got a certificate?</p>
-          <h2 class="cine__title">Register it here</h2>
-          <p class="cine__sub">Tell us who you are and who gave it to you. We&rsquo;ll hold the credit against your name and get in touch before the club opens so you can join with it.</p>
-          <p class="cine__sub">Nothing to pay today, and the certificate doesn&rsquo;t expire until <span data-price="giftExpires">September 30, 2027</span>.</p>
-        </div>
-
-        <div class="signup signup--panel reveal">
-          <div class="signup__copy">
-            <p class="signup__eyebrow">New members only</p>
-            <h3 class="signup__title">Register your certificate</h3>
-          </div>
-
-          <form class="leadform"
-                data-leadform
-                data-leadform-config="giftForm"
-                data-leadform-source="Website — Gift Certificate"
-                data-leadform-interest="Gift certificate — first 2 payments"
-                data-leadform-done="Registered — thanks. We'll be in touch before we open so you can join with it."
-                novalidate>
-
-            <div class="field">
-              <label for="g-name">Your name <span aria-hidden="true">*</span></label>
-              <input id="g-name" name="Full name" type="text" autocomplete="name" required />
-            </div>
-
-            <div class="field">
-              <label for="g-email">Email address <span aria-hidden="true">*</span></label>
-              <input id="g-email" name="Email address" type="email" autocomplete="email" required />
-            </div>
-
-            <div class="field">
-              <label for="g-phone">Phone number</label>
-              <input id="g-phone" name="Phone number" type="tel" autocomplete="tel" />
-            </div>
-
-            <!-- The gifting member's name is the only real check on this. A
-                 printed certificate works for whoever is holding it, so the
-                 club verifies both ends at sign-up rather than trusting a
-                 code a page cannot validate. -->
-            <div class="field field--wide">
-              <label for="g-from">Who gave it to you? <span aria-hidden="true">*</span></label>
-              <input id="g-from" name="Gift from" type="text" placeholder="The Atlantis member's name" required />
-            </div>
-
-            <!-- Bots fill every field they can see; people never see this one. -->
-            <input type="text" name="company" class="signup__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="field field--wide">
-              <button type="submit" class="btn btn--gold btn--lg btn--block">Register My Certificate</button>
-            </div>
-            <p class="leadform__msg" role="status" data-leadform-msg></p>
-          </form>
-        </div>
+      <div class="section__head">
+        <p class="section__eyebrow">Got a certificate?</p>
+        <h2 class="section__title">Register it here</h2>
+        <p class="section__sub">Tell us who you are and who gave it to you. We&rsquo;ll hold the credit against your name and get in touch before the club opens so you can join with it. Nothing to pay today.</p>
       </div>
+
+      <form class="leadform"
+            data-leadform
+            data-leadform-config="giftForm"
+            data-leadform-source="Website — Gift Certificate"
+            data-leadform-interest="Gift certificate — first 2 payments"
+            data-leadform-done="Registered — thanks. We'll be in touch before we open so you can join with it."
+            novalidate>
+
+        <div class="field">
+          <label for="g-name">Your name <span aria-hidden="true">*</span></label>
+          <input id="g-name" name="Full name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="g-email">Email address <span aria-hidden="true">*</span></label>
+          <input id="g-email" name="Email address" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="g-phone">Phone number</label>
+          <input id="g-phone" name="Phone number" type="tel" autocomplete="tel" />
+        </div>
+
+        <!-- The gifting member's name is the only real check on this. A
+             printed certificate works for whoever is holding it, so the club
+             verifies both ends at sign-up rather than trusting a code the
+             page cannot validate. -->
+        <div class="field">
+          <label for="g-from">Who gave it to you? <span aria-hidden="true">*</span></label>
+          <input id="g-from" name="Gift from" type="text" placeholder="The Atlantis member&rsquo;s name" required />
+        </div>
+
+        <!-- Bots fill every field they can see; people never see this one. -->
+        <input type="text" name="company" class="leadform__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <p class="leadform__req"><span aria-hidden="true">*</span> Required &middot; new members only</p>
+
+        <div class="leadform__actions">
+          <button type="submit" class="btn btn--gold btn--lg">Register My Certificate</button>
+          <p class="leadform__msg" data-leadform-msg role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -194,7 +191,7 @@
   <footer class="footer" id="siteFooter"></footer>
 
   <script src="config.js?v=28"></script>
-  <script src="assets/pt.js?v=14"></script>
+  <script src="assets/pt.js?v=15"></script>
   <script src="assets/i18n.js?v=1"></script>
   <script src="script.js?v=40"></script>
   <script src="assets/chat.js?v=8"></script>
