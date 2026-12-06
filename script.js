@@ -172,17 +172,17 @@
   );
 
   var NAV = [
-    { key: "amenities",   label: "Fitness",         href: "amenities.html" },
-    { key: "aquatics",    label: "Swim Lessons",    href: "aquatics.html" },
-    { key: "training",    label: "Group Fitness",   href: "training.html" },
-    { key: "parties",     label: "Birthday Parties", href: "parties.html" },
-    { key: "community",   label: "Community",       href: "community.html" },
-    { key: "careers",     label: "Join the Team",   href: "careers.html" },
-    { key: "location",    label: "Contact",         href: "location.html" },
+    { key: "amenities",   label: "Fitness",         href: "/amenities" },
+    { key: "aquatics",    label: "Swim Lessons",    href: "/aquatics" },
+    { key: "training",    label: "Group Fitness",   href: "/training" },
+    { key: "parties",     label: "Birthday Parties", href: "/parties" },
+    { key: "community",   label: "Community",       href: "/community" },
+    { key: "careers",     label: "Join the Team",   href: "/careers" },
+    { key: "location",    label: "Contact",         href: "/location" },
   ];
   // On the home page, in-page links to #offer shouldn't reload the page.
   function pageHref(href) {
-    return (page === "home" && href.indexOf("index.html#") === 0) ? href.slice("index.html".length) : href;
+    return (page === "home" && href.indexOf("/#") === 0) ? href.slice(1) : href;
   }
 
   /* ============================================================= HEADER */
@@ -202,7 +202,7 @@
   );
 
   var brand =
-    '<a href="index.html" class="brand" aria-label="Atlantis Sports Clubs home">' +
+    '<a href="/" class="brand" aria-label="Atlantis Sports Clubs home">' +
       '<span class="brand__logo" role="img" aria-label="Atlantis Sports Clubs"></span>' +
     '</a>';
 
@@ -215,7 +215,7 @@
 
   // The presale lives on its own page now — the bar and the header CTA both
   // send visitors to the full offer, not to a section anchor.
-  var offerHref = "memberships.html";
+  var offerHref = "/memberships";
   var headerHTML =
     '<div class="announce">' +
       '<span class="announce__long">' + announceLong + '</span>' +
