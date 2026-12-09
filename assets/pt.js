@@ -11,6 +11,9 @@
    thing in English and another in Portuguese.
    ============================================================================ */
 window.ASC_PT = {
+  "Use the address on your Atlantis membership — that’s how we confirm you’re a current member.": "Use o e-mail cadastrado na sua associação do Atlantis — é assim que confirmamos que você é sócio.",
+  "Only if you know it — it helps us find you faster. Leave it blank otherwise.": "Só se você souber — ajuda a te encontrar mais rápido. Caso contrário, deixe em branco.",
+
   "Give a friend their first month": "Dê a um amigo o primeiro mês",
   "As an Atlantis member you can cover a friend’s first month of": "Como sócio do Atlantis, você pode cobrir o primeiro mês de",
   "dues at our Hyannis club — up to": "do seu amigo no clube de Hyannis — até",
@@ -23,7 +26,6 @@ window.ASC_PT = {
   "Create your certificate": "Crie seu certificado",
   "We’ll give it a unique code, personalize it, and you can print it or email it straight to your friend.": "Geramos um código único, personalizamos, e você pode imprimir ou enviar por e-mail direto para seu amigo.",
   "Your Atlantis account number": "Seu número de conta no Atlantis",
-  "On your membership agreement or in the Atlantis app. We use it to confirm you’re a current member.": "Está no seu contrato de associação ou no app do Atlantis. Usamos para confirmar que você é sócio.",
   "Your email": "Seu e-mail",
   "Your friend’s name": "Nome do seu amigo",
   "Printed on the certificate. Leave it blank to write it in by hand.": "Sai impresso no certificado. Deixe em branco para escrever à mão.",

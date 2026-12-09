@@ -66,14 +66,18 @@
         </div>
 
         <div class="field">
-          <label for="g-acct">Your Atlantis account number <span aria-hidden="true">*</span></label>
-          <input id="g-acct" name="Member account number" type="text" required />
-          <span class="hint">On your membership agreement or in the Atlantis app. We use it to confirm you&rsquo;re a current member.</span>
-        </div>
-
-        <div class="field">
           <label for="g-memail">Your email <span aria-hidden="true">*</span></label>
           <input id="g-memail" name="Email address" type="email" autocomplete="email" required />
+          <span class="hint">Use the address on your Atlantis membership &mdash; that&rsquo;s how we confirm you&rsquo;re a current member.</span>
+        </div>
+
+        <!-- Optional on purpose. Most people do not know their gym account
+             number, and a required field nobody can answer is a dead end on
+             the one page we need members to finish. Email identifies them. -->
+        <div class="field">
+          <label for="g-acct">Your Atlantis account number</label>
+          <input id="g-acct" name="Member account number" type="text" />
+          <span class="hint">Only if you know it &mdash; it helps us find you faster. Leave it blank otherwise.</span>
         </div>
 
         <div class="field">
@@ -239,7 +243,7 @@
   <footer class="footer" id="siteFooter"></footer>
 
   <script src="config.js?v=29"></script>
-  <script src="assets/pt.js?v=17"></script>
+  <script src="assets/pt.js?v=18"></script>
   <script src="assets/i18n.js?v=1"></script>
   <script src="script.js?v=41"></script>
   <script src="assets/chat.js?v=9"></script>
