@@ -249,19 +249,26 @@ window.ATLANTIS_CONFIG = {
   },
 
   /* -- 4b) HOLIDAY GIFT CERTIFICATE ----------------------------------------
-     A promotion current members can gift to someone who is NOT already a
-     member. It covers the new member's first two biweekly payments; the
-     enrollment fee is separate and they still pay it.
+     A current member gives a friend their first month of Fitness + Pool dues
+     at the Hyannis club. Hyannis only — not Yarmouth, and never the giving
+     member's own dues.
 
-     The value is not written here on purpose — it is two payments at the
-     Fitness + Pool rate, worked out from `pricing` above, so the certificate
-     can never quote a figure the rest of the site has moved away from.      */
+     `cap` is the ceiling Paul set. The credit is whatever the first month of
+     dues actually comes to, up to that. "First month" is the first two
+     biweekly payments: at $69 that is $138, so the cap sits above it with
+     room to spare and nobody gets a surprise bill. Defining it as "payments
+     landing in the first calendar month" instead would bill the friend $28
+     twice a year, because 26 payments a year means two months carry three.
+
+     The $138 is never typed here — it comes from `pricing` above, so a rate
+     change moves the certificate with it.                                   */
   gift: {
-    enabled:      true,
-    level:        "Fitness + Pool",
-    payments:     2,                    // biweekly payments covered
-    code:         "ATLANTISGIFT",       // quoted at sign-up so staff can match it
-    expiresLabel: "September 30, 2027", // TODO Paul: confirm before printing
+    enabled:     true,
+    level:       "Fitness + Pool",
+    payments:    2,                  // biweekly payments that make "a month"
+    cap:         179,                // maximum credit, per Paul
+    claimBy:     "January 15, 2027", // friend must claim by this date
+    codePrefix:  "ATL",              // certificate codes read ATL-XXXXXX
   },
 
   /* Gift certificate registrations. */

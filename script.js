@@ -99,6 +99,13 @@
   var cur = pr.currency || "$";
   function money(n) { return cur + Number(n).toLocaleString(); }
   var saveEnrollment = (pr.regularEnrollment || 0) - (pr.enrollment || 0);
+  // "A month" on a biweekly schedule is two payments. Capped at the ceiling
+  // Paul set; at today's rate the cap does not bind, which is the point of
+  // choosing two payments over "whatever lands in the first calendar month"
+  // — that reading bills the friend the excess twice a year.
+  var giftDues = (pr.fitnessPool || 0) * ((CFG.gift && CFG.gift.payments) || 2);
+  var giftCredit = Math.min(giftDues, (CFG.gift && CFG.gift.cap) || giftDues);
+
   var priceValues = {
     // The three individual membership levels
     fitness:      money(pr.fitness),
@@ -145,11 +152,15 @@
     // Fitness + Pool rate. Derived so a rate change moves the certificate too
     // — a printed value that no longer matches the price list is the one
     // number here nobody can quietly correct later.
-    giftValue:    money((pr.fitnessPool || 0) * ((CFG.gift && CFG.gift.payments) || 2)),
+    // The certificate's face value. The credit is the first month's dues,
+    // capped at Paul's ceiling — derived, never typed, so a rate change moves
+    // the printed figure with it.
+    giftDues:     money(giftDues),
+    giftValue:    money(giftCredit),
+    giftCap:      money((CFG.gift && CFG.gift.cap) || 0),
     giftPayments: String((CFG.gift && CFG.gift.payments) || 2),
     giftLevel:    String((CFG.gift && CFG.gift.level) || "Fitness + Pool"),
-    giftCode:     String((CFG.gift && CFG.gift.code) || ""),
-    giftExpires:  String((CFG.gift && CFG.gift.expiresLabel) || ""),
+    giftClaimBy:  String((CFG.gift && CFG.gift.claimBy) || ""),
 
     // Billing cadence
     paymentsPerYear: String(pr.paymentsPerYear || 26),
@@ -681,6 +692,16 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
+      // A certificate form mints its code before the payload is gathered, so
+      // the code reaches Switchboard on the issuing record and can be matched
+      // against the claim later.
+      var mintedCode = null;
+      var codeField = $("[data-gift-codefield]", form);
+      if (codeField) {
+        mintedCode = giftCode();
+        codeField.value = mintedCode;
+      }
+
       var data = answers();
       var name = pick(data, /^(full name|name)$/i);
       var email = pick(data, /email/i);
@@ -777,9 +798,19 @@
           return toEmail;
         })
         .then(function () {
+          var memberName = (($("[name=\"Full name\"]", form) || {}).value || "").trim();
+          var friendName = (($("[name=\"Friend's name\"]", form) || {}).value || "").trim();
           form.reset();
           say(done);
           btn.textContent = "Thanks!";
+          // The certificate can only be drawn once the record exists, so the
+          // page is told here rather than on click — a member must never walk
+          // away holding a code nothing knows about.
+          if (mintedCode) {
+            form.dispatchEvent(new CustomEvent("gift:issued", {
+              detail: { code: mintedCode, member: memberName, friend: friendName },
+            }));
+          }
           // Left spent rather than re-armed — a second submit is a duplicate
           // the dashboard has to clean up by hand.
         })
@@ -899,15 +930,78 @@
   }
 
   /* =============================================== GIFT CERTIFICATE */
-  // Typed names print with the certificate. They are deliberately never sent
-  // anywhere — this is a piece of paper being filled in, not a form.
-  $all("[data-cert-to], [data-cert-from]").forEach(function (input) {
-    input.addEventListener("input", function () {
-      input.setAttribute("value", input.value);
+  // Two halves of one promotion. A member issues a certificate and gets a
+  // code; their friend claims it with that code. Both halves post to
+  // Switchboard, and the code is what ties the two records together — which
+  // is how staff see who gave what to whom, and spot a code used twice.
+  //
+  // The code is generated here rather than on a server because there is no
+  // server in front of this site. Six random characters from a 32-letter
+  // alphabet is 1-in-a-billion per pair at this volume; staff still check
+  // each one against the issued list before honouring it, which is the real
+  // control and the one Paul asked for.
+  var GIFT_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";  // no I, L, O, 0, 1
+  function giftCode() {
+    var prefix = (CFG.gift && CFG.gift.codePrefix) || "ATL";
+    var n = new Uint32Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(n);
+    var out = "";
+    for (var i = 0; i < 6; i++) out += GIFT_ALPHABET[n[i] % GIFT_ALPHABET.length];
+    return prefix + "-" + out;
+  }
+
+  var certRoot = $("[data-cert]");
+  if (certRoot) {
+    var issueForm = $("[data-gift-issue]");
+    var codeEls = $all("[data-gift-code]");
+    var issued = null;
+
+    // Printed names live on the certificate, not in a database. Typing them
+    // sets the attribute too, because a value set only as a property does not
+    // survive the print stylesheet in every browser.
+    $all("[data-cert-to], [data-cert-from]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        input.setAttribute("value", input.value);
+      });
     });
-  });
+
+    if (issueForm) {
+      issueForm.addEventListener("gift:issued", function (e) {
+        issued = e.detail && e.detail.code;
+        codeEls.forEach(function (el) { el.textContent = issued; });
+        certRoot.classList.add("is-issued");
+        var to = $("[data-cert-to]");
+        var from = $("[data-cert-from]");
+        if (from && e.detail.member) { from.value = e.detail.member; from.setAttribute("value", e.detail.member); }
+        if (to && e.detail.friend) { to.value = e.detail.friend; to.setAttribute("value", e.detail.friend); }
+        certRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
   $all("[data-print-cert]").forEach(function (btn) {
     btn.addEventListener("click", function () { window.print(); });
+  });
+
+  // Emailing the certificate is a mailto with the page link and the code —
+  // no attachment, because the member is sending this from their own address
+  // and the friend needs the link more than a PDF.
+  $all("[data-email-cert]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = ($("[data-gift-code]") || {}).textContent || "";
+      var to = ($("[data-cert-to]") || {}).value || "your friend";
+      var url = location.origin + "/gift";
+      var subject = "A gift for you — your first month at Atlantis";
+      var body =
+        "Hi " + to + ",\n\n" +
+        "I've got you your first month at Atlantis Sports Club in Hyannis.\n\n" +
+        "Your certificate code is " + code + "\n\n" +
+        "Claim it here: " + url + "\n\n" +
+        "You need to claim it by " + ((CFG.gift && CFG.gift.claimBy) || "") +
+        ". Your membership and the covered month start when the club opens.\n";
+      window.location.href =
+        "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
   });
 
   /* ============================================================= NAV BEHAVIOR */

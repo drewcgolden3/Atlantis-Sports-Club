@@ -4,22 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Give the Gift of Atlantis — Atlantis Sports Club</title>
-  <meta name="description" content="Atlantis members can give a friend their first two biweekly payments free — a $138 value. For new members only. Print the certificate or send it by email." />
+  <meta name="description" content="Atlantis members: give a friend their first month of Fitness + Pool dues at the Hyannis club, covered up to $179. Create a personalized certificate to print or email." />
   <meta name="theme-color" content="#06203A" />
   <meta property="og:title" content="Give the Gift of Atlantis" />
-  <meta property="og:description" content="Members: give a friend their first two biweekly payments at Atlantis Sports Club, Hyannis MA. For new members only." />
+  <meta property="og:description" content="Members: give a friend their first month of dues at Atlantis Sports Club, Hyannis MA. For new members only." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://atlantissportsclubhyannis.com/assets/images/pool.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:url" content="https://atlantissportsclubhyannis.com/gift.html" />
-  <link rel="canonical" href="https://atlantissportsclubhyannis.com/gift.html" />
+  <meta property="og:url" content="https://atlantissportsclubhyannis.com/gift" />
+  <link rel="canonical" href="https://atlantissportsclubhyannis.com/gift" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=53" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body data-page="gift" data-nav-solid>
 
@@ -30,63 +31,90 @@
     <div class="container">
       <div class="gift-intro">
         <p class="cine__eyebrow">Members Only &middot; Holiday Gift</p>
-        <h1 class="cine__title">Give a friend their first month at Atlantis</h1>
-        <p class="cine__sub">As an Atlantis member you can give someone their first <span data-price="giftPayments">2</span> biweekly payments — a <strong><span data-price="giftValue">$138</span> value</strong> on the <span data-price="giftLevel">Fitness + Pool</span> membership.</p>
-        <p class="cine__sub">Print the certificate below and slip it in a card, or send them the link. It&rsquo;s a gift for someone who isn&rsquo;t a member yet — it can&rsquo;t be used on your own membership.</p>
-
+        <h1 class="cine__title">Give a friend their first month</h1>
+        <p class="cine__sub">As an Atlantis member you can cover a friend&rsquo;s first month of <span data-price="giftLevel">Fitness + Pool</span> dues at our Hyannis club &mdash; up to <strong><span data-price="giftCap">$179</span></strong>. At today&rsquo;s founding rate that&rsquo;s <strong><span data-price="giftValue">$138</span></strong> covered.</p>
+        <p class="cine__sub">It&rsquo;s for a friend who isn&rsquo;t a member yet. It can&rsquo;t be used on your own dues, and it isn&rsquo;t valid at Yarmouth.</p>
         <div class="cine__cta">
-          <button type="button" class="btn btn--primary btn--lg" data-print-cert>Print the certificate</button>
-          <a href="#register" class="btn btn--ghost btn--lg">Register a certificate</a>
+          <a href="#create" class="btn btn--primary btn--lg">Create a certificate</a>
+          <a href="#claim" class="btn btn--ghost btn--lg">I was given one</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================ HOW IT WORKS ============================ -->
-  <section class="section section--alt">
+  <!-- ============================ MEMBER: CREATE ============================ -->
+  <section class="section section--alt" id="create">
     <div class="container">
       <div class="section__head">
-        <p class="section__eyebrow">How it works</p>
-        <h2 class="section__title">Three steps</h2>
+        <p class="section__eyebrow">Step one &middot; Members</p>
+        <h2 class="section__title">Create your certificate</h2>
+        <p class="section__sub">We&rsquo;ll give it a unique code, personalize it, and you can print it or email it straight to your friend.</p>
       </div>
-      <div class="giftsteps">
-        <div class="giftstep">
-          <span class="giftstep__n">1</span>
-          <h3>Print it or send it</h3>
-          <p>Print the certificate for a card or a stocking, or email your friend this page.</p>
+
+      <form class="leadform"
+            data-leadform
+            data-gift-issue
+            data-leadform-config="giftForm"
+            data-leadform-source="Website — Gift Certificate Issued"
+            data-leadform-interest="Gift certificate issued"
+            data-leadform-done="Your certificate is ready below — print it or email it to your friend."
+            novalidate>
+
+        <div class="field">
+          <label for="g-member">Your name <span aria-hidden="true">*</span></label>
+          <input id="g-member" name="Full name" type="text" autocomplete="name" required />
         </div>
-        <div class="giftstep">
-          <span class="giftstep__n">2</span>
-          <h3>They register it</h3>
-          <p>Your friend fills in the short form below so we know the certificate is theirs and who it came from.</p>
+
+        <div class="field">
+          <label for="g-acct">Your Atlantis account number <span aria-hidden="true">*</span></label>
+          <input id="g-acct" name="Member account number" type="text" required />
+          <span class="hint">On your membership agreement or in the Atlantis app. We use it to confirm you&rsquo;re a current member.</span>
         </div>
-        <div class="giftstep">
-          <span class="giftstep__n">3</span>
-          <h3>We apply it when they join</h3>
-          <p>Their first <span data-price="giftPayments">2</span> biweekly payments are covered. The one-time <span data-price="enrollment">$99</span> enrollment fee is separate.</p>
+
+        <div class="field">
+          <label for="g-memail">Your email <span aria-hidden="true">*</span></label>
+          <input id="g-memail" name="Email address" type="email" autocomplete="email" required />
         </div>
-      </div>
+
+        <div class="field">
+          <label for="g-friend">Your friend&rsquo;s name</label>
+          <input id="g-friend" name="Friend's name" type="text" />
+          <span class="hint">Printed on the certificate. Leave it blank to write it in by hand.</span>
+        </div>
+
+        <!-- Minted at submit, so the code on the certificate is the same one
+             the dashboard recorded. -->
+        <input type="hidden" name="Certificate code" data-gift-codefield />
+        <input type="text" name="company" class="leadform__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <p class="leadform__req"><span aria-hidden="true">*</span> Required &middot; current members only</p>
+
+        <div class="leadform__actions leadform__actions--center">
+          <button type="submit" class="btn btn--primary btn--lg">Create My Certificate</button>
+          <p class="leadform__msg" data-leadform-msg role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 
   <!-- ============================ THE CERTIFICATE ============================ -->
-  <!-- Screen and print are the same markup. A separate PDF would be a second
-       thing to keep in step with config.js, and the first price change would
-       leave the two disagreeing on a piece of paper somebody is holding. -->
-  <section class="section" id="certificate">
+  <!-- Screen and print are one document. A separate PDF would drift from
+       config the first time a price moved, and the disagreement would be on
+       paper in somebody's hand. -->
+  <section class="section" id="certificate" data-cert>
     <div class="container">
       <div class="section__head">
-        <p class="section__eyebrow">The Certificate</p>
-        <h2 class="section__title">Ready to print</h2>
-        <p class="section__sub">Fill in the names on paper, or type them in below and they&rsquo;ll print with it.</p>
+        <p class="section__eyebrow">Step two</p>
+        <h2 class="section__title">Print it or send it</h2>
+        <p class="section__sub cert__pending">Fill in the form above and your certificate appears here, with its code.</p>
       </div>
 
       <div class="cert" id="cert">
         <div class="cert__inner">
           <p class="cert__brand">Atlantis Sports Clubs &middot; Hyannis</p>
           <p class="cert__eyebrow">Gift Certificate</p>
-          <h3 class="cert__headline">One month at Atlantis</h3>
-          <p class="cert__value">Your first <span data-price="giftPayments">2</span> biweekly payments — a <strong><span data-price="giftValue">$138</span> value</strong></p>
+          <h3 class="cert__headline">Your first month, on us</h3>
+          <p class="cert__value">First month of <span data-price="giftLevel">Fitness + Pool</span> dues covered, up to <strong><span data-price="giftCap">$179</span></strong></p>
 
           <div class="cert__names">
             <label class="cert__name">
@@ -99,11 +127,24 @@
             </label>
           </div>
 
+          <div class="cert__codebar">
+            <span class="cert__codelabel">Certificate code</span>
+            <strong class="cert__codeval" data-gift-code>— — — — — —</strong>
+            <span class="cert__claimby">Claim by <span data-price="giftClaimBy">January 15, 2027</span></span>
+          </div>
+
           <div class="cert__foot">
             <div class="cert__terms">
-              <p><strong>How to use it:</strong> register the certificate at the address below, then join when the club opens in <span data-opening-label>Summer 2027</span>. We&rsquo;ll apply the credit to your first payments.</p>
-              <p>For new members only — not valid on an existing Atlantis membership. The one-time <span data-price="enrollment">$99</span> enrollment fee is separate. Expires <span data-price="giftExpires">September 30, 2027</span>.</p>
-              <p class="cert__code">Code <strong><span data-price="giftCode">ATLANTISGIFT</span></strong></p>
+              <p><strong>To claim:</strong> go to atlantissportsclubhyannis.com/gift and enter the code above by <span data-price="giftClaimBy">January 15, 2027</span>. Membership and the covered month begin when the Hyannis club opens in <span data-opening-label>Summer 2027</span>.</p>
+              <ul class="cert__rules">
+                <li>For current Atlantis members to give to a friend; not valid for the current member&rsquo;s own dues.</li>
+                <li>For a new member joining Atlantis Sports Club of Hyannis.</li>
+                <li>Covers the first month of membership dues up to <span data-price="giftCap">$179</span>. If the applicable first-month dues are less than <span data-price="giftCap">$179</span>, the unused amount has no cash value; if they exceed <span data-price="giftCap">$179</span>, the member pays the difference.</li>
+                <li>Initiation/enrollment and other applicable fees, plus future dues, are separate.</li>
+                <li>One certificate per new member. No cash value, no cash exchange or refund, and not combinable with another first-month offer.</li>
+                <li>Must be claimed/activated by <span data-price="giftClaimBy">January 15, 2027</span>. Membership starts when the Hyannis club opens.</li>
+                <li>Membership is subject to Atlantis&rsquo;s regular membership agreement and policies.</li>
+              </ul>
             </div>
             <div class="cert__qr">
               <img src="assets/qr/gift-certificate.png" alt="" width="300" height="300" />
@@ -113,87 +154,94 @@
         </div>
       </div>
 
-      <div class="center mt-cta">
-        <button type="button" class="btn btn--gold btn--lg" data-print-cert>Print the certificate</button>
+      <div class="center mt-cta cert__actions">
+        <button type="button" class="btn btn--primary btn--lg" data-print-cert>Print the certificate</button>
+        <button type="button" class="btn btn--ghost btn--lg" data-email-cert>Email it to my friend</button>
       </div>
     </div>
   </section>
 
-  <!-- ============================ REGISTER ============================ -->
-  <!-- The careers/community pattern: heading above, .leadform is itself the
-       white card. The earlier version nested a .leadform inside a
-       .signup--panel, which is a card inside a card — and put the submit
-       button inside a .field, where `.field .btn` outranks .btn--gold and
-       repainted it navy. -->
-  <section class="section section--alt" id="register">
+  <!-- ============================ FRIEND: CLAIM ============================ -->
+  <section class="section section--alt" id="claim">
     <div class="container">
       <div class="section__head">
-        <p class="section__eyebrow">Got a certificate?</p>
-        <h2 class="section__title">Register it here</h2>
-        <p class="section__sub">Tell us who you are and who gave it to you. We&rsquo;ll hold the credit against your name and get in touch before the club opens so you can join with it. Nothing to pay today.</p>
+        <p class="section__eyebrow">Were you given one?</p>
+        <h2 class="section__title">Claim your certificate</h2>
+        <p class="section__sub">Enter the code from your certificate by <span data-price="giftClaimBy">January 15, 2027</span>. There&rsquo;s nothing to pay today — we&rsquo;ll be in touch before the Hyannis club opens so you can join with it.</p>
       </div>
 
       <form class="leadform"
             data-leadform
             data-leadform-config="giftForm"
-            data-leadform-source="Website — Gift Certificate"
-            data-leadform-interest="Gift certificate — first 2 payments"
-            data-leadform-done="Registered — thanks. We'll be in touch before we open so you can join with it."
+            data-leadform-source="Website — Gift Certificate Claimed"
+            data-leadform-interest="Gift certificate claimed"
+            data-leadform-done="Claimed — thanks. We'll be in touch before we open so you can join with it."
             novalidate>
 
-        <div class="field">
-          <label for="g-name">Your name <span aria-hidden="true">*</span></label>
-          <input id="g-name" name="Full name" type="text" autocomplete="name" required />
+        <div class="field field--wide">
+          <label for="c-code">Certificate code <span aria-hidden="true">*</span></label>
+          <input id="c-code" name="Certificate code" type="text" placeholder="ATL-XXXXXX" autocomplete="off" spellcheck="false" required />
         </div>
 
         <div class="field">
-          <label for="g-email">Email address <span aria-hidden="true">*</span></label>
-          <input id="g-email" name="Email address" type="email" autocomplete="email" required />
+          <label for="c-name">Your name <span aria-hidden="true">*</span></label>
+          <input id="c-name" name="Full name" type="text" autocomplete="name" required />
         </div>
 
         <div class="field">
-          <label for="g-phone">Phone number</label>
-          <input id="g-phone" name="Phone number" type="tel" autocomplete="tel" />
+          <label for="c-email">Email address <span aria-hidden="true">*</span></label>
+          <input id="c-email" name="Email address" type="email" autocomplete="email" required />
         </div>
 
-        <!-- The gifting member's name is the only real check on this. A
-             printed certificate works for whoever is holding it, so the club
-             verifies both ends at sign-up rather than trusting a code the
-             page cannot validate. -->
         <div class="field">
-          <label for="g-from">Who gave it to you? <span aria-hidden="true">*</span></label>
-          <input id="g-from" name="Gift from" type="text" placeholder="The Atlantis member&rsquo;s name" required />
+          <label for="c-phone">Phone number</label>
+          <input id="c-phone" name="Phone number" type="tel" autocomplete="tel" />
         </div>
 
-        <!-- Bots fill every field they can see; people never see this one. -->
+        <div class="field">
+          <label for="c-from">Who gave it to you? <span aria-hidden="true">*</span></label>
+          <input id="c-from" name="Gift from" type="text" placeholder="The Atlantis member&rsquo;s name" required />
+        </div>
+
         <input type="text" name="company" class="leadform__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <p class="leadform__req"><span aria-hidden="true">*</span> Required &middot; new members only</p>
 
         <div class="leadform__actions leadform__actions--center">
-          <button type="submit" class="btn btn--primary btn--lg">Register My Certificate</button>
+          <button type="submit" class="btn btn--primary btn--lg">Claim My Certificate</button>
           <p class="leadform__msg" data-leadform-msg role="status" aria-live="polite"></p>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- ============================ CTA ============================ -->
-  <section class="section center">
+  <!-- ============================ TERMS ============================ -->
+  <section class="section">
     <div class="container">
-      <h2 class="section__title">Not a member yet?</h2>
-      <p class="section__sub" style="margin-left:auto;margin-right:auto">Founding memberships start at <strong><span data-price="fitness">$49</span> biweekly</strong>, plus a one-time <strong><span data-price="enrollment">$99</span></strong> enrollment (reg.&nbsp;<span data-price="regularEnrollment">$299</span>).</p>
-      <div class="mt-cta"><a href="/memberships" class="btn btn--gold btn--lg">See All Memberships</a></div>
+      <div class="section__head">
+        <p class="section__eyebrow">The fine print</p>
+        <h2 class="section__title">Offer terms</h2>
+      </div>
+      <ul class="giftterms">
+        <li>For current Atlantis members to give to a friend; not valid for the current member&rsquo;s own dues.</li>
+        <li>For a new member joining Atlantis Sports Club of Hyannis.</li>
+        <li>Covers the first month of membership dues up to <span data-price="giftCap">$179</span>. If the applicable first-month dues are less than <span data-price="giftCap">$179</span>, the unused amount has no cash value; if they exceed <span data-price="giftCap">$179</span>, the member pays the difference.</li>
+        <li>Initiation/enrollment and other applicable fees, plus future dues, are separate.</li>
+        <li>One certificate per new member. No cash value, no cash exchange or refund, and not combinable with another first-month offer.</li>
+        <li>Must be claimed/activated by <span data-price="giftClaimBy">January 15, 2027</span>. Membership starts when the Hyannis club opens.</li>
+        <li>Membership is subject to Atlantis&rsquo;s regular membership agreement and policies.</li>
+      </ul>
+      <p class="giftterms__calc">How the first month is worked out: dues are billed every two weeks, so a month is <span data-price="giftPayments">2</span> payments. At the current <span data-price="giftLevel">Fitness + Pool</span> founding rate of <span data-price="fitnessPool">$69</span> that comes to <strong><span data-price="giftDues">$138</span></strong>, which is under the <span data-price="giftCap">$179</span> ceiling — so the whole first month is covered and the balance has no cash value.</p>
       <p class="disclaimer" data-disclaimer></p>
     </div>
   </section>
 
   <footer class="footer" id="siteFooter"></footer>
 
-  <script src="config.js?v=28"></script>
-  <script src="assets/pt.js?v=15"></script>
+  <script src="config.js?v=29"></script>
+  <script src="assets/pt.js?v=17"></script>
   <script src="assets/i18n.js?v=1"></script>
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=41"></script>
   <script src="assets/chat.js?v=9"></script>
 </body>
 </html>
