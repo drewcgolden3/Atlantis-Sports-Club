@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Give the Gift of Atlantis — Atlantis Sports Club</title>
   <meta name="description" content="Atlantis members: give a friend their first month of Fitness + Pool dues at the Hyannis club, covered up to $179. Create a personalized certificate to print or email." />
-  <meta name="theme-color" content="#06203A" />
+  <meta name="theme-color" content="#071A30" />
   <meta property="og:title" content="Give the Gift of Atlantis" />
   <meta property="og:description" content="Members: give a friend their first month of dues at Atlantis Sports Club, Hyannis MA. For new members only." />
   <meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:url" content="https://atlantissportsclubhyannis.com/gift" />
   <link rel="canonical" href="https://atlantissportsclubhyannis.com/gift" />
-  <meta name="robots" content="noindex, follow" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -21,41 +21,69 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="assets/gift.css?v=1" />
 </head>
-<body data-page="gift" data-nav-solid>
+<!-- A private link sent to members, so there is no site menu and nothing on the
+     site links here. It opens on two presents: one for the member giving, one
+     for the friend redeeming. Each opens only its own side.
+       #give              member side
+       #redeem            friend side
+       #redeem=ATL-XXXXXX friend side with the code already filled in -->
+<body class="gx" data-page="gift" data-view="door">
 
-  <div id="siteHeader"></div>
+  <div class="gx-sky" aria-hidden="true"><canvas class="gx-snow" data-snow></canvas></div>
+  <div class="gx-lights" data-lights aria-hidden="true"></div>
 
-  <!-- ============================ INTRO ============================ -->
-  <section class="cine cine--lead cine--light">
-    <div class="container">
-      <div class="gift-intro">
-        <h1 class="cine__title">Give a friend their first month</h1>
-        <p class="cine__sub">As an Atlantis member you can cover a friend&rsquo;s first month of <span data-price="giftLevel">Fitness + Pool</span> dues at our Hyannis club &mdash; up to <strong><span data-price="giftCap">$179</span></strong>. At today&rsquo;s founding rate that&rsquo;s <strong><span data-price="giftValue">$138</span></strong> covered.</p>
-        <p class="cine__sub">It&rsquo;s for a friend who isn&rsquo;t a member yet. It can&rsquo;t be used on your own dues, and it isn&rsquo;t valid at Yarmouth.</p>
-        <div class="cine__cta">
-          <a href="#create" class="btn btn--primary btn--lg">Create a certificate</a>
-          <a href="#claim" class="btn btn--ghost btn--lg">I was given one</a>
-        </div>
+  <header class="gx-top">
+    <a href="#" class="gx-back" data-back><span aria-hidden="true">&larr;</span> <span>Back</span></a>
+    <span class="brand__logo" role="img" aria-label="Atlantis Sports Clubs"></span>
+    <span class="gx-lang" data-lang-toggle></span>
+  </header>
+
+  <!-- ============================ TWO PRESENTS ============================ -->
+  <main class="gx-view gx-door" data-for="door">
+    <div class="gx-door__head">
+      <h1 tabindex="-1">Happy Holidays from Atlantis</h1>
+      <p>A friend&rsquo;s first month at the club, wrapped and ready. Are you giving or getting?</p>
+    </div>
+    <div class="gx-boxes">
+      <div class="gx-ground" aria-hidden="true"><svg class="gx-hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#D6E8F5" d="M0 62C210 8 420 18 640 50s520 44 800-18v88H0z"/><path fill="#fff" d="M0 92C260 40 470 44 720 70s480 34 720-8v58H0z"/></svg><svg class="gx-tree gx-tree--l" viewBox="0 0 120 190" aria-hidden="true"><path fill="#5B3A22" d="M52 160h16v30H52z"/><path fill="#0F4A36" d="M60 72 112 166H8z"/><path fill="#14593F" d="M60 40 100 118H20z"/><path fill="#1A6B4B" d="M60 14 88 72H32z"/><path fill="#F4D27A" d="m60 0 4.5 9.6 10.5 1.3-7.800 7.200 2 10.400L60 23.400l-9.200 5.100 2-10.400-7.800-7.200 10.500-1.300z"/><g class="gx-twinkle"><circle cx="52" cy="60" r="4" fill="#E5484D"/><circle cx="72" cy="66" r="4" fill="#F4D27A"/><circle cx="42" cy="98" r="4.500" fill="#7DD3FC"/><circle cx="64" cy="106" r="4.500" fill="#E5484D"/><circle cx="82" cy="102" r="4.500" fill="#F4D27A"/><circle cx="32" cy="148" r="5" fill="#F4D27A"/><circle cx="58" cy="144" r="5" fill="#7DD3FC"/><circle cx="84" cy="150" r="5" fill="#E5484D"/></g></svg><svg class="gx-tree gx-tree--l2" viewBox="0 0 120 190" aria-hidden="true"><path fill="#5B3A22" d="M52 160h16v30H52z"/><path fill="#0F4A36" d="M60 72 112 166H8z"/><path fill="#14593F" d="M60 40 100 118H20z"/><path fill="#1A6B4B" d="M60 14 88 72H32z"/><path fill="#F4D27A" d="m60 0 4.5 9.6 10.5 1.3-7.800 7.200 2 10.400L60 23.400l-9.200 5.100 2-10.400-7.800-7.200 10.500-1.300z"/><g class="gx-twinkle"><circle cx="52" cy="60" r="4" fill="#E5484D"/><circle cx="72" cy="66" r="4" fill="#F4D27A"/><circle cx="42" cy="98" r="4.500" fill="#7DD3FC"/><circle cx="64" cy="106" r="4.500" fill="#E5484D"/><circle cx="82" cy="102" r="4.500" fill="#F4D27A"/><circle cx="32" cy="148" r="5" fill="#F4D27A"/><circle cx="58" cy="144" r="5" fill="#7DD3FC"/><circle cx="84" cy="150" r="5" fill="#E5484D"/></g></svg><svg class="gx-tree gx-tree--r" viewBox="0 0 120 190" aria-hidden="true"><path fill="#5B3A22" d="M52 160h16v30H52z"/><path fill="#0F4A36" d="M60 72 112 166H8z"/><path fill="#14593F" d="M60 40 100 118H20z"/><path fill="#1A6B4B" d="M60 14 88 72H32z"/><path fill="#F4D27A" d="m60 0 4.5 9.6 10.5 1.3-7.800 7.200 2 10.400L60 23.400l-9.200 5.100 2-10.400-7.800-7.200 10.500-1.300z"/><g class="gx-twinkle"><circle cx="52" cy="60" r="4" fill="#E5484D"/><circle cx="72" cy="66" r="4" fill="#F4D27A"/><circle cx="42" cy="98" r="4.500" fill="#7DD3FC"/><circle cx="64" cy="106" r="4.500" fill="#E5484D"/><circle cx="82" cy="102" r="4.500" fill="#F4D27A"/><circle cx="32" cy="148" r="5" fill="#F4D27A"/><circle cx="58" cy="144" r="5" fill="#7DD3FC"/><circle cx="84" cy="150" r="5" fill="#E5484D"/></g></svg><svg class="gx-tree gx-tree--r2" viewBox="0 0 120 190" aria-hidden="true"><path fill="#5B3A22" d="M52 160h16v30H52z"/><path fill="#0F4A36" d="M60 72 112 166H8z"/><path fill="#14593F" d="M60 40 100 118H20z"/><path fill="#1A6B4B" d="M60 14 88 72H32z"/><path fill="#F4D27A" d="m60 0 4.5 9.6 10.5 1.3-7.800 7.200 2 10.400L60 23.400l-9.200 5.100 2-10.400-7.800-7.200 10.500-1.300z"/><g class="gx-twinkle"><circle cx="52" cy="60" r="4" fill="#E5484D"/><circle cx="72" cy="66" r="4" fill="#F4D27A"/><circle cx="42" cy="98" r="4.500" fill="#7DD3FC"/><circle cx="64" cy="106" r="4.500" fill="#E5484D"/><circle cx="82" cy="102" r="4.500" fill="#F4D27A"/><circle cx="32" cy="148" r="5" fill="#F4D27A"/><circle cx="58" cy="144" r="5" fill="#7DD3FC"/><circle cx="84" cy="150" r="5" fill="#E5484D"/></g></svg></div>
+      <a class="gx-pick" href="#give" data-pick>
+        <span class="gx-box" data-box="red"></span>
+        <span class="gx-pick__btn gx-pick__btn--red">Give a gift</span>
+        <span class="gx-pick__note">I&rsquo;m an Atlantis member</span>
+      </a>
+      <a class="gx-pick" href="#redeem" data-pick>
+        <span class="gx-box" data-box="green"></span>
+        <span class="gx-pick__btn gx-pick__btn--green">Redeem a gift</span>
+        <span class="gx-pick__note">A member gave me one</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- ============================ MEMBER: GIVE ============================ -->
+  <main class="gx-view gx-side" data-for="give">
+    <div class="gx-side__pitch">
+      <h1 tabindex="-1">Give a friend their first month</h1>
+      <p>We&rsquo;ll cover a friend&rsquo;s first month of <span data-price="giftLevel">Fitness + Pool</span> dues in Hyannis, up to <strong data-price="giftCap">$179</strong>.</p>
+      <p>It&rsquo;s for a friend who isn&rsquo;t a member yet. It can&rsquo;t be used on your own dues, and it isn&rsquo;t valid at Yarmouth.</p>
+      <div class="gx-present">
+        <span class="gx-box" data-box="red"></span>
+        <span class="gx-tag" aria-hidden="true">
+          <span class="gx-tag__row"><span>To</span> <b data-tag-to></b></span>
+          <span class="gx-tag__row"><span>From</span> <b data-tag-from></b></span>
+        </span>
       </div>
     </div>
-  </section>
-
-  <!-- ============================ MEMBER: CREATE ============================ -->
-  <section class="section section--alt" id="create">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Create your certificate</h2>
-        <p class="section__sub">We&rsquo;ll give it a unique code, personalize it, and you can print it or email it straight to your friend.</p>
-      </div>
-
+    <div class="gx-card gx-card--red">
       <form class="leadform"
             data-leadform
             data-gift-issue
+            data-leadform-fail="That didn&rsquo;t go through. Please try again, or call the club and we&rsquo;ll set it up for you."
             data-leadform-config="giftForm"
             data-leadform-source="Website — Gift Certificate Issued"
             data-leadform-interest="Gift certificate issued"
-            data-leadform-done="Your certificate is ready below — print it or email it to your friend."
+            data-leadform-done="Your certificate is ready — print it or email it to your friend."
             novalidate>
 
         <div class="field">
@@ -97,21 +125,20 @@
         </div>
       </form>
     </div>
-  </section>
+  </main>
 
   <!-- ============================ THE CERTIFICATE ============================ -->
-  <!-- Screen and print are one document. A separate PDF would drift from
-       config the first time a price moved, and the disagreement would be on
-       paper in somebody's hand. -->
-  <section class="section" id="certificate" data-cert>
+  <!-- Screen and print are one document. Must stay a direct child of <body>:
+       the print stylesheet hides every other top-level block. -->
+  <section class="gx-view gx-cert" id="certificate" data-cert data-for="cert">
     <div class="container">
       <div class="section__head">
-        <h2 class="section__title">Print it or send it</h2>
-        <p class="section__sub cert__pending">Fill in the form above and your certificate appears here, with its code.</p>
+        <h1 tabindex="-1">It&rsquo;s all wrapped!</h1>
+        <p>Print it for a card or a stocking, or email it straight to your friend.</p>
       </div>
-
       <div class="cert" id="cert">
         <div class="cert__inner">
+          <span class="cert__bow" data-bow aria-hidden="true"></span>
           <p class="cert__brand">Atlantis Sports Clubs &middot; Hyannis</p>
           <p class="cert__eyebrow">Gift Certificate</p>
           <h3 class="cert__headline">Your first month, on us</h3>
@@ -154,24 +181,26 @@
           </div>
         </div>
       </div>
-
       <div class="center mt-cta cert__actions">
-        <button type="button" class="btn btn--primary btn--lg" data-print-cert>Print the certificate</button>
+        <button type="button" class="btn gx-btn gx-btn--gold btn--lg" data-print-cert>Print the certificate</button>
         <button type="button" class="btn btn--ghost btn--lg" data-email-cert>Email it to my friend</button>
+        <button type="button" class="btn btn--ghost btn--lg" data-another>Make another</button>
       </div>
     </div>
   </section>
 
-  <!-- ============================ FRIEND: CLAIM ============================ -->
-  <section class="section section--alt" id="claim">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Claim your certificate</h2>
-        <p class="section__sub">Enter the code from your certificate by <span data-price="giftClaimBy">January 15, 2027</span>. There&rsquo;s nothing to pay today — we&rsquo;ll be in touch before the Hyannis club opens so you can join with it.</p>
-      </div>
-
+  <!-- ============================ FRIEND: REDEEM ============================ -->
+  <main class="gx-view gx-side" data-for="redeem">
+    <div class="gx-side__pitch">
+      <h1 tabindex="-1">Somebody likes you</h1>
+      <p>Your first month of dues at Atlantis is covered, up to <strong data-price="giftCap">$179</strong>. Enter the code from your certificate by <strong data-price="giftClaimBy">January 15, 2027</strong>. There&rsquo;s nothing to pay today.</p>
+      <div class="gx-present"><span class="gx-box" data-box="green" data-claimbox></span></div>
+    </div>
+    <div class="gx-card gx-card--green">
       <form class="leadform"
             data-leadform
+            data-gift-claim
+            data-leadform-fail="That didn&rsquo;t go through. Please try again, or call the club and we&rsquo;ll set it up for you."
             data-leadform-config="giftForm"
             data-leadform-source="Website — Gift Certificate Claimed"
             data-leadform-interest="Gift certificate claimed"
@@ -213,15 +242,20 @@
         </div>
       </form>
     </div>
+  </main>
+
+  <section class="gx-view gx-done" data-for="claimed">
+    <span class="gx-box is-open" data-box="green"></span>
+    <h1 tabindex="-1">It&rsquo;s yours. Merry everything!</h1>
+    <p>Your first month is saved under your name. We&rsquo;ll be in touch before the Hyannis club opens in <span data-opening-label>Summer 2027</span> so you can join with it.</p>
   </section>
 
-  <!-- ============================ TERMS ============================ -->
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">Offer terms</h2>
-      </div>
-      <ul class="giftterms">
+  <footer class="gx-foot">
+    <div class="gx-foot__hill"><svg class="gx-hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#D6E8F5" d="M0 62C210 8 420 18 640 50s520 44 800-18v88H0z"/><path fill="#fff" d="M0 92C260 40 470 44 720 70s480 34 720-8v58H0z"/></svg></div>
+    <div class="gx-foot__in">
+      <details class="gx-terms">
+        <summary>Offer terms</summary>
+        <ul class="giftterms">
         <li>For current Atlantis members to give to a friend; not valid for the current member&rsquo;s own dues.</li>
         <li>For a new member joining Atlantis Sports Club of Hyannis.</li>
         <li>Covers the first month of membership dues up to <span data-price="giftCap">$179</span>. If the applicable first-month dues are less than <span data-price="giftCap">$179</span>, the unused amount has no cash value; if they exceed <span data-price="giftCap">$179</span>, the member pays the difference.</li>
@@ -232,15 +266,15 @@
       </ul>
       <p class="giftterms__calc">How the first month is worked out: dues are billed every two weeks, so a month is <span data-price="giftPayments">2</span> payments. At the current <span data-price="giftLevel">Fitness + Pool</span> founding rate of <span data-price="fitnessPool">$69</span> that comes to <strong><span data-price="giftDues">$138</span></strong>, which is under the <span data-price="giftCap">$179</span> ceiling — so the whole first month is covered and the balance has no cash value.</p>
       <p class="disclaimer" data-disclaimer></p>
+      </details>
     </div>
-  </section>
-
-  <footer class="footer" id="siteFooter"></footer>
+  </footer>
 
   <script src="config.js?v=29"></script>
-  <script src="assets/pt.js?v=18"></script>
+  <script src="assets/pt.js?v=19"></script>
   <script src="assets/i18n.js?v=1"></script>
-  <script src="script.js?v=41"></script>
+  <script src="script.js?v=42"></script>
+  <script src="assets/gift.js?v=1"></script>
   <script src="assets/chat.js?v=9"></script>
 </body>
 </html>

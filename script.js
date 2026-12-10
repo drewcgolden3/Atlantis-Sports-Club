@@ -803,6 +803,7 @@
           form.reset();
           say(done);
           btn.textContent = "Thanks!";
+          form.dispatchEvent(new CustomEvent("leadform:done"));
           // The certificate can only be drawn once the record exists, so the
           // page is told here rather than on click — a member must never walk
           // away holding a code nothing knows about.
@@ -817,6 +818,10 @@
         .catch(function () {
           btn.disabled = false;
           btn.textContent = original;
+          // A form that promises something only a saved record can deliver (a
+          // gift code) says so instead of claiming it worked.
+          var fail = form.getAttribute("data-leadform-fail");
+          if (fail) { say(fail, true); return; }
           mailtoFallback(data);
           say(done);
         });
@@ -990,7 +995,8 @@
     btn.addEventListener("click", function () {
       var code = ($("[data-gift-code]") || {}).textContent || "";
       var to = ($("[data-cert-to]") || {}).value || "your friend";
-      var url = location.origin + "/gift";
+      // Opens the friend's side with the code already in the box.
+      var url = location.origin + "/gift#redeem=" + encodeURIComponent(code);
       var subject = "A gift for you — your first month at Atlantis";
       var body =
         "Hi " + to + ",\n\n" +
@@ -1329,6 +1335,9 @@
       var endsAt = new Date(hideFrom).getTime();
       if (!isNaN(endsAt) && Date.now() >= endsAt) return;
     }
+
+    // The gift link is Hyannis-only and has one job; no pop-up over it.
+    if (page === "gift") return;
 
     var KEY = "asc_yarmouth_dismissed";
     try {

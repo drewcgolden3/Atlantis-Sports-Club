@@ -11,6 +11,26 @@
    thing in English and another in Portuguese.
    ============================================================================ */
 window.ASC_PT = {
+  "Back": "Voltar",
+  "Happy Holidays from Atlantis": "Boas Festas do Atlantis",
+  "A friend’s first month at the club, wrapped and ready. Are you giving or getting?": "O primeiro mês de um amigo no clube, embrulhado e pronto. Você vai dar ou receber?",
+  "Give a gift": "Dar um presente",
+  "I’m an Atlantis member": "Sou sócio do Atlantis",
+  "Redeem a gift": "Resgatar um presente",
+  "A member gave me one": "Ganhei de um sócio",
+  "We’ll cover a friend’s first month of": "Cobrimos o primeiro mês de",
+  "dues in Hyannis, up to": "do seu amigo em Hyannis, até",
+  "It’s all wrapped!": "Está embrulhado!",
+  "Print it for a card or a stocking, or email it straight to your friend.": "Imprima para um cartão ou meia de Natal, ou envie por e-mail ao seu amigo.",
+  "Make another": "Fazer outro",
+  "Somebody likes you": "Alguém gosta de você",
+  "Your first month of dues at Atlantis is covered, up to": "Seu primeiro mês no Atlantis está coberto, até",
+  ". Enter the code from your certificate by": ". Informe o código do seu certificado até",
+  ". There’s nothing to pay today.": ". Não há nada a pagar hoje.",
+  "It’s yours. Merry everything!": "É seu. Boas festas!",
+  "Your first month is saved under your name. We’ll be in touch before the Hyannis club opens in": "Seu primeiro mês está guardado no seu nome. Entraremos em contato antes da abertura do clube de Hyannis no",
+  "so you can join with it.": "para você se associar com ele.",
+
   "Use the address on your Atlantis membership — that’s how we confirm you’re a current member.": "Use o e-mail cadastrado na sua associação do Atlantis — é assim que confirmamos que você é sócio.",
   "Only if you know it — it helps us find you faster. Leave it blank otherwise.": "Só se você souber — ajuda a te encontrar mais rápido. Caso contrário, deixe em branco.",
 
